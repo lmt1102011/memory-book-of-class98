@@ -2289,3 +2289,229 @@ html.memory98-standalone .class-letter-intro-write {
     -webkit-text-fill-color: #4b3427 !important;
   }
 }
+
+
+/* Memory98 editorial refresh — presentation-only; app state and Firebase flows stay untouched. */
+:root {
+  --m98-editorial-paper: #f4efe5;
+  --m98-editorial-ink: #252a25;
+  --m98-editorial-olive: #58624e;
+  --m98-editorial-line: rgba(55, 62, 49, 0.16);
+}
+
+html,
+body { background: var(--m98-editorial-paper); }
+
+body {
+  color: var(--m98-editorial-ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--m98-editorial-olive);
+  outline-offset: 3px;
+}
+
+.app-header {
+  background: rgba(244, 239, 229, 0.96) !important;
+  border-bottom-color: var(--m98-editorial-line) !important;
+  box-shadow: 0 5px 24px rgba(35, 42, 35, 0.06) !important;
+}
+
+.app-header-nav { min-height: 4.25rem; }
+.nav-pill { letter-spacing: 0.015em; }
+.nav-pill-active { background: var(--m98-editorial-ink); box-shadow: none; }
+
+.landing-editorial-hero {
+  min-height: min(100svh, 960px);
+  isolation: isolate;
+  background: #29332c;
+}
+
+.landing-editorial-hero > .absolute:first-child img {
+  filter: saturate(0.78) contrast(1.04);
+}
+
+.landing-editorial-overlay {
+  background:
+    linear-gradient(90deg, rgba(22, 31, 26, 0.82) 0%, rgba(22, 31, 26, 0.56) 48%, rgba(22, 31, 26, 0.08) 100%),
+    linear-gradient(0deg, rgba(22, 31, 26, 0.56), transparent 62%) !important;
+}
+
+.landing-editorial-content {
+  min-height: min(100svh, 960px);
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+}
+
+.landing-editorial-header > div:first-child {
+  border: 1px solid rgba(255, 250, 241, 0.28);
+  border-radius: 0.4rem;
+  background: rgba(29, 39, 32, 0.42);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.landing-editorial-header > div:first-child > span:last-child {
+  color: #fffaf1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.landing-editorial-header button {
+  border-radius: 0.25rem;
+  border: 1px solid rgba(255, 250, 241, 0.34);
+  background: rgba(255, 250, 241, 0.12);
+  color: #fffaf1;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.landing-editorial-copy-wrap {
+  align-items: center;
+  padding-block: clamp(4rem, 11vh, 8rem);
+}
+
+.landing-editorial-copy-wrap > div { max-width: 55rem; }
+
+.landing-editorial-kicker {
+  border: 1px solid rgba(255, 250, 241, 0.32);
+  border-radius: 0.2rem;
+  background: rgba(255, 250, 241, 0.1);
+  padding: 0.55rem 0.8rem;
+  color: #f5ead8;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  backdrop-filter: blur(6px);
+}
+
+.landing-editorial-title {
+  max-width: 11ch;
+  color: #fffaf1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(4.1rem, 10.8vw, 9.2rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  text-wrap: balance;
+  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.2);
+}
+
+.landing-editorial-quote {
+  max-width: 38rem;
+  margin-top: 1.8rem;
+  color: rgba(255, 250, 241, 0.88);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.landing-editorial-actions button {
+  min-height: 3.35rem;
+  border-radius: 0.25rem;
+  padding-inline: 1.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  box-shadow: none;
+}
+
+.landing-editorial-actions .primary-button {
+  background: #e5c8a4;
+  color: #252a25;
+}
+
+.landing-editorial-actions .secondary-button {
+  border: 1px solid rgba(255, 250, 241, 0.52);
+  background: rgba(255, 250, 241, 0.1);
+  color: #fffaf1;
+}
+
+.landing-editorial-hero .floating-polaroid { display: none !important; }
+
+.landing-editorial-details {
+  max-width: 82rem;
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.landing-editorial-details > div {
+  gap: 0;
+  border-top: 1px solid var(--m98-editorial-line);
+  border-bottom: 1px solid var(--m98-editorial-line);
+}
+
+.landing-editorial-feature {
+  min-height: 12rem;
+  border-radius: 0 !important;
+  border-right: 1px solid var(--m98-editorial-line);
+  background: transparent !important;
+  padding: 2rem 1.6rem !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.landing-editorial-feature:last-child { border-right: 0; }
+
+.landing-editorial-feature-title {
+  color: var(--m98-editorial-ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.landing-editorial-feature-copy {
+  max-width: 28rem;
+  color: rgba(37, 42, 37, 0.72);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 767px) {
+  .landing-editorial-hero,
+  .landing-editorial-content { min-height: 100svh; }
+
+  .landing-editorial-overlay {
+    background:
+      linear-gradient(90deg, rgba(22, 31, 26, 0.76), rgba(22, 31, 26, 0.35)),
+      linear-gradient(0deg, rgba(22, 31, 26, 0.62), transparent 70%) !important;
+  }
+
+  .landing-editorial-copy-wrap { align-items: center; padding-block: 3rem; }
+
+  .landing-editorial-title {
+    max-width: 10ch;
+    font-size: clamp(3.65rem, 16vw, 6.1rem);
+  }
+
+  .landing-editorial-quote { font-size: 1.2rem; line-height: 1.5; }
+  .landing-editorial-actions { width: 100%; }
+  .landing-editorial-actions button { width: 100%; }
+  .landing-editorial-feature {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--m98-editorial-line);
+    padding: 1.5rem 0 !important;
+  }
+  .landing-editorial-feature:last-child { border-bottom: 0; }
+  .landing-editorial-header > div:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-editorial-hero .floating-polaroid,
+  .landing-editorial-hero .will-change-transform {
+    animation: none !important;
+    transition: none !important;
+  }
+}
