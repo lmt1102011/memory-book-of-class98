@@ -33,9 +33,9 @@ interface LandingPageProps {
 }
 
 const quotes = [
-  'Có những ngày bình thường, sau này lại trở thành điều ta nhớ nhất.',
-  'Lớp học có thể nhỏ, nhưng câu chuyện của chúng ta thì rộng lớn.',
-  'Chúng ta đã từng là học sinh — và đó là một phần tuổi trẻ không thể lặp lại.',
+  'One day, these memories will become the most beautiful part of our youth.',
+  'The classroom was small, but our stories were wide as the sky.',
+  'We were only students, and somehow that was everything.',
 ];
 
 const logoSrc = `${import.meta.env.BASE_URL}logo-web-class-98.svg?v=20260521-logo2`;
@@ -891,7 +891,7 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
 
   return (
     <div className="relative">
-      <section className="landing-editorial-hero relative min-h-[100svh] overflow-hidden">
+      <section className="relative min-h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
           <AnimatePresence initial={false} mode="sync">
             <m.div
@@ -917,7 +917,7 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
               />
             </m.div>
           </AnimatePresence>
-          <div className="landing-editorial-overlay absolute inset-0 bg-[linear-gradient(180deg,rgba(21,16,12,.18),rgba(21,16,12,.34)_58%,rgba(251,243,231,.94))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,16,12,.18),rgba(21,16,12,.34)_58%,rgba(251,243,231,.94))]" />
           <div className="absolute inset-0 bg-grain opacity-40 [background-size:16px_16px]" />
         </div>
 
@@ -945,9 +945,9 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
           </m.div>
         </div>
 
-        <div className="landing-editorial-content relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pb-10 pt-5 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pb-10 pt-5 sm:px-6 lg:px-8">
           {!phoneIntroInstallOnly && (
-            <header className="landing-editorial-header flex flex-wrap items-center justify-between gap-3">
+            <header className="flex flex-wrap items-center justify-between gap-3">
               <div className="hidden items-center gap-2 rounded-full bg-white/35 px-3 py-2 shadow-glass backdrop-blur-xl sm:inline-flex">
                 <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-[0.8rem] bg-[#fff7ec] p-1 shadow-paper ring-1 ring-coffee/15">
                   <img src={logoSrc} alt="" className="h-full w-full object-contain" loading="eager" decoding="async" />
@@ -973,10 +973,10 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
             </header>
           )}
 
-          <div className="landing-editorial-copy-wrap flex flex-1 items-center">
+          <div className="flex flex-1 items-center">
             <div className="max-w-4xl py-16 text-paper drop-shadow-[0_18px_38px_rgba(53,41,31,.32)]">
               <m.p
-                className="landing-editorial-kicker mb-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-xs font-bold uppercase text-white backdrop-blur-md"
+                className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-xs font-bold uppercase text-white backdrop-blur-md"
                 initial={reduceHeavyMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceHeavyMotion ? 0 : 0.45 }}
@@ -986,17 +986,17 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
               </m.p>
 
               <m.h1
-                className="landing-editorial-title font-display text-7xl leading-[0.82] xs:text-8xl sm:text-9xl lg:text-[10rem] 3xl:text-[12rem]"
+                className="font-display text-7xl leading-[0.82] xs:text-8xl sm:text-9xl lg:text-[10rem] 3xl:text-[12rem]"
                 initial={reduceHeavyMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceHeavyMotion ? 0 : 0.55, delay: reduceHeavyMotion ? 0 : 0.05 }}
               >
-                Những năm tháng<br />không thể quên
+                School Memory Photobook
               </m.h1>
 
               <m.p
                 key={activeQuote}
-                className="landing-editorial-quote mt-7 max-w-2xl font-hand text-4xl leading-tight text-white sm:text-5xl"
+                className="mt-7 max-w-2xl font-hand text-4xl leading-tight text-white sm:text-5xl"
                 initial={reduceHeavyMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceHeavyMotion ? 0 : 0.55 }}
@@ -1005,7 +1005,7 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
               </m.p>
 
               <m.div
-                className={`landing-editorial-actions mt-8 flex flex-col gap-3 ${phoneIntroInstallOnly ? 'max-w-sm' : 'sm:flex-row sm:flex-wrap'}`}
+                className={`mt-8 flex flex-col gap-3 ${phoneIntroInstallOnly ? 'max-w-sm' : 'sm:flex-row sm:flex-wrap'}`}
                 initial={reduceHeavyMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceHeavyMotion ? 0 : 0.5, delay: reduceHeavyMotion ? 0 : 0.16 }}
@@ -1014,14 +1014,14 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
                   <>
                     <button className="primary-button min-h-14 px-7 text-base" onClick={onJoin}>
                       <Camera size={19} />
-                      Vào Memory Book
+                      Join Memory Book
                     </button>
                     <button className="secondary-button min-h-14 px-7 text-base" onClick={onExplore}>
-                      Xem ký ức
+                      Explore Memories
                     </button>
                     <button className="secondary-button min-h-14 px-7 text-base" onClick={() => setTutorialOpen(true)}>
                       <BookOpen size={19} />
-                      Hướng dẫn
+                      Tutorial
                     </button>
                   </>
                 )}
@@ -1166,16 +1166,16 @@ export default function LandingPage({ onJoin, onExplore }: LandingPageProps) {
         )}
       </AnimatePresence>
 
-      <section className="landing-editorial-details relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-3">
           {[
-            ['Ghi lại', 'Chụp ảnh, lưu khoảnh khắc và cùng nhau tạo nên một cuốn kỷ yếu.'],
-            ['Sáng tạo', 'Tạo photobook mang dấu ấn riêng với bố cục và phông nền bạn chọn.'],
-            ['Lưu giữ', 'Chia sẻ cùng cả lớp hoặc tải về một bản riêng cho chính mình.'],
+            ['Capture', 'Large webcam previews, countdown, flash, and retake controls.'],
+            ['Create', 'Printable high-resolution strips with names, class, date, and notes.'],
+            ['Remember', 'Share publicly to the feed or keep a private download.'],
           ].map(([title, text]) => (
-            <div key={title} className="landing-editorial-feature rounded-[1.25rem] bg-white/45 p-5 shadow-paper backdrop-blur-xl">
-              <h2 className="landing-editorial-feature-title font-display text-4xl">{title}</h2>
-              <p className="landing-editorial-feature-copy mt-2 text-sm leading-6 text-ink/68">{text}</p>
+            <div key={title} className="rounded-[1.25rem] bg-white/45 p-5 shadow-paper backdrop-blur-xl">
+              <h2 className="font-display text-4xl">{title}</h2>
+              <p className="mt-2 text-sm leading-6 text-ink/68">{text}</p>
             </div>
           ))}
         </div>
