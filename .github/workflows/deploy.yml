@@ -47,6 +47,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/memory98-editorial-refresh'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
